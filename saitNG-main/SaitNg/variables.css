@@ -1,0 +1,19 @@
+/* Переменные (variables.css): цвета, шрифты, фон.
+   Меняем значение здесь, и оно меняется на всём сайте. */
+:root {
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-dark: #1e1e1e;     /* тёмные блоки: IT Berries, вкладки, подвал */
+  --color-grey: #d6d6d6;     /* серая часть первого экрана */
+  --color-text: #222222;
+  --color-muted: #8a8a8a;    /* серый текст (должность) */
+  --color-social: #cfcfcf;   /* квадраты соцсетей */
+  --color-light: #f4f4f4;    /* светлый фон: середина */
+  --color-light-edge: #d2d2d2; /* светлый фон: края */
+
+  --gradient-light: linear-gradient(to right, var(--color-light-edge), var(--color-light), var(--color-light-edge));
+
+  --font-main: 'Montserrat', sans-serif;
+  --font-name: 'Raleway', sans-serif;
+  --font-text: 'Open Sans', sans-serif;
+}

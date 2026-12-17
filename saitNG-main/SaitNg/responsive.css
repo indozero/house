@@ -1,0 +1,285 @@
+/* =========================================================
+   responsive.css: адаптивность (mobile-first, min-width).
+   Подключается ПОСЛЕ style.css, поэтому его правила
+   дополняют и переопределяют базовые.
+   Breakpoints: 768px (планшет) и 1024px (ноутбук и десктоп).
+   ========================================================= */
+
+/* ---------- Планшет: от 768px ---------- */
+@media (min-width: 768px) {
+  .services {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 50rem;
+  }
+
+  .service:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    max-width: 22rem;
+  }
+
+  .skills {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .works {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- Десктоп: от 1024px ----------
+   Макет Figma шириной 960px, поэтому 1rem = 10px макета.
+   Размер rem зависит от ширины окна (1vw = 1% ширины экрана),
+   и страница растёт вместе с окном, как в макете. */
+@media (min-width: 1024px) {
+  html {
+    font-size: 1.0417vw;
+  }
+
+  /* Общие элементы */
+  .title {
+    margin-bottom: 3.5rem;
+    padding: 1.35rem calc(3.4rem - 0.35em) 1.35rem 3.4rem;
+    border-width: 0.4rem;
+    font-size: 1.5rem;
+    letter-spacing: 0.35em;
+  }
+
+  .title--wide {
+    letter-spacing: 0.5em;
+    padding-right: calc(3.4rem - 0.5em);
+  }
+
+  .title--flush {
+    margin-bottom: 0;
+  }
+
+  .lead {
+    margin-bottom: 3.6rem;
+    font-size: 0.75rem;
+  }
+
+  .lead--flush {
+    margin-bottom: 0;
+  }
+
+  .divider {
+    margin: 3.7rem 0 6.5rem;
+  }
+
+  .divider--end {
+    margin: 7.9rem 0 0;
+  }
+
+  .divider--form {
+    margin: 1.5rem 0 6.4rem;
+  }
+
+  /* Hero: серая часть слева и чёрная с наклоном справа */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    height: 52rem;
+    padding: 0 13.4rem 0 13.7rem;
+    text-align: left;
+  }
+
+  /* Чёрная часть: прямоугольник, наклонённый через transform: skewX */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -20%;
+    bottom: 0;
+    left: 45.5%;
+    background-color: var(--color-black);
+    transform: skewX(-9.4deg);
+  }
+
+  .nav {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding: 3.2rem 0 0;
+  }
+
+  .nav__list {
+    flex-wrap: nowrap;
+    gap: 4.4rem;
+  }
+
+  .nav__link {
+    color: var(--color-white);
+  }
+
+  .nav__link--button {
+    background-color: var(--color-white);
+    color: var(--color-black);
+  }
+
+  .hero__body {
+    display: flex;
+    flex-grow: 1;
+    justify-content: space-between;
+    padding: 0;
+  }
+
+  .hero__info {
+    margin-top: 12.8rem;
+  }
+
+  .hero__hi {
+    margin-bottom: 2.9rem;
+    font-size: 1.8rem;
+  }
+
+  .hero__name {
+    margin-top: 0;
+    font-size: 3.9rem;
+  }
+
+  .hero__role {
+    font-size: 1.35rem;
+  }
+
+  .socials {
+    justify-content: flex-start;
+    margin-top: 7.1rem;
+  }
+
+  .hero__photo {
+    align-self: flex-end;
+    margin: 0 3.4rem 0 0;
+    background-color: transparent;
+  }
+
+  .hero__img {
+    width: auto;
+    max-width: none;
+    height: 44.1rem;
+    margin: 0;
+  }
+
+  .hero__caption {
+    position: absolute;
+    right: 12rem;
+    bottom: 0.7rem;
+    padding: 0;
+    color: var(--color-black);
+    text-align: right;
+  }
+
+  /* IT Berries */
+  .berries {
+    height: 15rem;
+    padding: 2.7rem 5.1rem 0;
+  }
+
+  .berries__icon {
+    top: 0.4rem;
+    right: 5.8rem;
+    width: 18rem;
+    height: 18rem;
+    border-width: 1.4rem;
+    border-radius: 4rem;
+    font-size: 12rem;
+  }
+
+  .berries__title {
+    margin-bottom: 1.6rem;
+    font-size: 1.4rem;
+  }
+
+  .berries__text {
+    max-width: 58.3rem;
+    margin-bottom: 1.2rem;
+    font-size: 0.7rem;
+  }
+
+  /* About */
+  .about {
+    padding: 7rem 0 3.6rem;
+  }
+
+  .services {
+    grid-template-columns: repeat(2, 22rem);
+    gap: 4.5rem 5.3rem;
+    width: 49.3rem;
+    max-width: none;
+  }
+
+  .service:last-child {
+    width: 22rem;
+  }
+
+  .service__text {
+    font-size: 0.65rem;
+  }
+
+  /* Skills */
+  .skills-section {
+    padding: 3.4rem 0 8rem;
+  }
+
+  .skills__title {
+    margin: 4rem 0 2.4rem 3.8rem;
+    font-size: 1.3rem;
+    letter-spacing: 0.2em;
+  }
+
+  .skills__title:first-child {
+    margin-top: 0;
+  }
+
+  .skills {
+    gap: 3.2rem 0;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+  }
+
+  /* Portfolio */
+  .portfolio__head {
+    height: 16rem;
+    padding: 5.5rem 0 0;
+  }
+
+  /* Вкладки по центру: слева и справа пустые колонки 1fr */
+  .tabs {
+    grid-template-columns: 1fr 9.8rem 9.8rem 9.8rem 1fr;
+    padding-top: 2rem;
+  }
+
+  /* Номера 2, 5, 8 это порядковые номера подписей среди детей блока .tabs */
+  .tabs__label:nth-child(2) {
+    grid-column: 2;
+  }
+
+  .tabs__label:nth-child(5) {
+    grid-column: 3;
+  }
+
+  .tabs__label:nth-child(8) {
+    grid-column: 4;
+  }
+
+  .work__button {
+    padding: 0.1rem 1.8rem;
+  }
+
+  /* Contact */
+  .contact {
+    padding: 7rem 0 3.4rem;
+  }
+
+  .form {
+    gap: 3rem;
+  }
+
+  .form__field {
+    font-size: 0.6rem;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 3.3rem 0 3rem;
+  }
+}
